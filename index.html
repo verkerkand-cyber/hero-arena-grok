@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Hero Arena · Grok version</title>
+<meta name="theme-color" content="#0b0f1e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud" class="hidden">
+  <div class="hud-top">
+    <div class="hp-wrap">
+      <div class="hp-name" id="hudName">Blaze</div>
+      <div class="hp-bar"><div id="hpFill"></div><span id="hpText">100</span></div>
+    </div>
+    <div class="hud-center"><div id="timer">2:30</div><div id="wave">Wave 1</div></div>
+    <div class="hud-right"><div id="score">0</div><div id="combo"></div></div>
+  </div>
+  <div id="banner"></div>
+  <div id="stick"><div id="knob"></div></div>
+  <div class="abilities">
+    <button class="ab" id="btnDash" data-act="dash"><span class="ic" id="icDash">💨</span><span class="key">L / Shift</span></button>
+    <button class="ab" id="btnSpecial" data-act="special"><span class="ic" id="icSpecial">💥</span><span class="key">K / E</span></button>
+    <button class="ab big" id="btnAttack" data-act="attack"><span class="ic" id="icAttack">🔥</span><span class="key">J / Space</span></button>
+  </div>
+  <button id="btnPause" aria-label="Pause">⏸</button>
+</div>
+
+<div id="title" class="screen">
+  <div class="panel">
+    <h1>HERO <span>ARENA</span></h1>
+    <p class="tag">Survive the waves. Beat the rivals. 2½ minutes on the clock.</p>
+    <div class="hero-card">
+      <canvas id="preview" width="160" height="160"></canvas>
+      <div class="hero-info">
+        <div class="hero-name" id="tName">Blaze</div>
+        <div class="hero-title" id="tTitle"></div>
+        <div id="tStats" class="stats"></div>
+        <div id="tAbilities" class="abil-list"></div>
+      </div>
+    </div>
+    <div class="roster" id="roster"></div>
+    <button class="btn" id="btnPlay">▶ PLAY</button>
+    <div class="best">Best score: <b id="tBest">0</b></div>
+    <div class="help">
+      <div><b>PC:</b> WASD / arrows move · mouse aims · J, Space or click = attack · K / E = special · L / Shift = dash · P = pause</div>
+      <div><b>Phone:</b> left thumb = joystick · hold 🔥 to fire (auto-aims) · 💥 special · 💨 dash</div>
+    </div>
+  </div>
+</div>
+
+<div id="over" class="screen hidden">
+  <div class="panel">
+    <h2 id="oTitle">Defeated!</h2>
+    <div class="big-score" id="oScore">0</div>
+    <div id="oNew" class="newbest hidden">★ NEW BEST ★</div>
+    <div class="ostats" id="oStats"></div>
+    <button class="btn" id="btnAgain">↻ PLAY AGAIN</button>
+    <button class="btn ghost" id="btnMenu">Menu</button>
+  </div>
+</div>
+
+<div id="pause" class="screen hidden">
+  <div class="panel small">
+    <h2>Paused</h2>
+    <button class="btn" id="btnResume">▶ RESUME</button>
+    <button class="btn ghost" id="btnQuit">Quit to menu</button>
+  </div>
+</div>
+
+<footer>Grok version · App Stream Print</footer>
+<script src="characters.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
